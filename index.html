@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейная — Аромат вашего утра</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fef3c7;
+            color: #451a03;
+        }
+
+        header {
+            background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+            color: #fef3c7;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .logo p {
+            color: #fcd34d;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn {
+            background-color: #d97706;
+            color: #fef3c7;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #b45309;
+        }
+
+        .hero {
+            padding: 5rem 2rem;
+            text-align: center;
+            background: linear-gradient(to bottom right, #fef3c7, #fed7aa);
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: #78350f;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #92400e;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #78350f;
+            color: #fef3c7;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: #92400e;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #78350f;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 2px solid #78350f;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background-color: #78350f;
+            color: #fef3c7;
+        }
+
+        .menu-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #78350f;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-color: #fcd34d;
+            transform: translateY(-5px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-item h4 {
+            font-size: 1.5rem;
+            color: #78350f;
+        }
+
+        .menu-item .price {
+            font-size: 1.3rem;
+            color: #ea580c;
+            font-weight: 700;
+        }
+
+        .menu-item p {
+            color: #92400e;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .features {
+            padding: 4rem 2rem;
+            background-color: #fef3c7;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #78350f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .feature-icon svg {
+            width: 35px;
+            height: 35px;
+            stroke: #fef3c7;
+        }
+
+        .feature h4 {
+            font-size: 1.3rem;
+            color: #78350f;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature p {
+            color: #92400e;
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            min-width: 30px;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #78350f;
+        }
+
+        .contact-info-item h4 {
+            color: #78350f;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info-item p {
+            color: #92400e;
+        }
+
+        .contact-visual {
+            background-color: #fef3c7;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .contact-visual svg {
+            width: 100px;
+            height: 100px;
+            stroke: #78350f;
+            margin-bottom: 1rem;
+        }
+
+        .contact-visual p {
+            color: #78350f;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background-color: #78350f;
+            color: #fef3c7;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-social {
+            color: #fcd34d;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .contact-card {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                <div>
+                    <h1>Кофейная</h1>
+                    <p>Аромат вашего утра</p>
+                </div>
+            </div>
+            <a href="#contact" class="contact-btn">Контакты</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Каждая чашка — маленькое чудо</h2>
+        <p>
+            Мы варим кофе с душой, используя отборные зёрна из лучших регионов мира. 
+            Приходите насладиться настоящим вкусом!
+        </p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="scrollToSection('menu')">Наше меню</button>
+            <button class="btn-secondary" onclick="scrollToSection('features')">О нас</button>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h3 class="section-title">Наше меню</h3>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="features" class="features">
+        <h3 class="section-title">Почему мы?</h3>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </div>
+                <h4>Отборные зёрна</h4>
+                <p>Работаем только с проверенными поставщиками из Эфиопии, Колумбии и Бразилии</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <h4>С любовью</h4>
+                <p>Каждый бариста вкладывает душу в приготовление вашего напитка</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h4>Быстро</h4>
+                <p>Ваш кофе будет готов за 3-5 минут, чтобы не задерживать вас</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h3 class="section-title">Приходите к нам</h3>
+        <div class="contact-card">
+            <div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Адрес</h4>
+                        <p>Москва, ул. Пушкина, д. 10</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Режим работы</h4>
+                        <p>Пн-Пт: 8:00 - 22:00</p>
+                        <p>Сб-Вс: 9:00 - 23:00</p>
+                    </div>
+                </div>
+                <div class="contact-info-item">
+                    <div class="contact-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Телефон</h4>
+                        <p>+7 (495) 123-45-67</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-visual">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+                <p>Ждём вас каждый день!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Кофейная. Сделано с любовью к кофе.</p>
+        <p class="footer-social">Следите за нами в социальных сетях</p>
+    </footer>
+
+    <script>
+        const menuItems = [
+            { id: 1, name: 'Эспрессо', price: '150₽', description: 'Классический итальянский кофе' },
+            { id: 2, name: 'Капучино', price: '200₽', description: 'Эспрессо с нежной молочной пенкой' },
+            { id: 3, name: 'Латте', price: '220₽', description: 'Мягкий кофе с большим количеством молока' },
+            { id: 4, name: 'Раф', price: '240₽', description: 'Сливочный кофе с ванилью' },
+            { id: 5, name: 'Флэт Уайт', price: '210₽', description: 'Двойной эспрессо с микропенкой' },
+            { id: 6, name: 'Американо', price: '170₽', description: 'Эспрессо с горячей водой' }
+        ];
+
+        function renderMenu() {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = menuItems.map(item => `
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h4>${item.name}</h4>
+                        <span class="price">${item.price}</span>
+                    </div>
+                    <p>${item.description}</p>
+                </div>
+            `).join('');
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        renderMenu();
+    </script>
+</body>
+</html>
